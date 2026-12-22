@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;1,900&display=swap');
+*{
+    font-family: 'Poppins',cursive;
+    box-sizing: border-box;
+}
+html{
+    min-height: 100%;
+    margin: 0;
+}
+body{
+    color: azure;
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: black;
+    padding: 32px 16px;
+    gap: 22px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-image: radial-gradient(ellipse at 50% 35%, rgba(112, 16, 58, 0.28), transparent 62%);
+}
+.greetings{
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+.greetings > span{
+    display: inline-block;
+    animation: glow 2s ease-in-out infinite;
+}
+@keyframes glow{
+    0%, 12%{
+        color: #fff;
+        text-shadow: 0 0 12px #fbff00, 0 0 50px #fbff00, 0 0 100px #fbff00;
+    }
+    13%, 100%{
+        color: #696565;
+        text-shadow: none;
+    }
+}
+.greetings > span:nth-child(1){
+    animation-delay: 0s;
+}
+.greetings > span:nth-child(2){
+    animation-delay: 0s;
+}
+.greetings > span:nth-child(3){
+    animation-delay: 0s;
+}
+.greetings > span:nth-child(4){
+    animation-delay: 0s;
+}
+.greetings > span:nth-child(5){
+    animation-delay: 0s;
+}
+.greetings > span:nth-child(6){
+    animation-delay: 0s;
+}
+
+.description{
+    font-size: 1.5rem;
+    margin: 0;
+    text-align: center;
+}
+
+.button a{
+    text-decoration: none;
+    font-size: 1rem;
+    color: #111;
+    min-height: 48px;
+    padding: 10px 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background-color: yellow;
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+@media screen and (max-width:574px){
+    .greetings{
+        display: block;
+        font-size: clamp(2.5rem, 12vw, 3rem);
+        font-weight: 500;
+        text-align: center;
+        line-height: 1.2;
+    }
+    body{
+        gap: 18px;
+        padding: 28px 18px;
+    }
+    .description{
+        font-size: 1rem;
+        text-align: center;
+        margin: 0;
+    }
+    
+    .button a{
+        font-size: .9rem;
+    }
+}
+
+.description{
+    color: #fbff00;
+}
+
+.button a:hover{
+    background-color: orange;
+    box-shadow: 0 0 10px yellow, 0 0 20px yellow, 0 0 30px yellow;
+}
+.button a:focus-visible{
+    outline: 3px solid white;
+    outline-offset: 4px;
+}

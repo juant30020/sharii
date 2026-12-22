@@ -1,0 +1,1869 @@
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark-color: #000000;
+}
+
+body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--dark-color);
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.night {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  filter: blur(0.1vmin);
+  background-image: radial-gradient(
+      ellipse at top,
+      transparent 0%,
+      var(--dark-color)
+    ),
+    radial-gradient(
+      ellipse at bottom,
+      var(--dark-color),
+      rgba(145, 233, 255, 0.2)
+    ),
+    repeating-linear-gradient(
+      220deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      189deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      148deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    linear-gradient(90deg, #582344, #2a1b34);
+}
+
+.flowers {
+  position: relative;
+  transform: translateY(9vh) scale(0.86);
+}
+
+.flower {
+  position: absolute;
+  bottom: 10vmin;
+  transform-origin: bottom center;
+  z-index: 10;
+
+  --fl-speed: 0.8s;
+
+  &--1 {
+    animation: moving-flower-1 4s linear infinite;
+    .flower__line {
+      $delay: 0.3s;
+
+      height: 70vmin;
+      animation-delay: $delay;
+
+      &__leaf {
+        &--1 {
+          animation: blooming-leaf-right var(--fl-speed) 1.6s backwards;
+        }
+
+        &--2 {
+          animation: blooming-leaf-right var(--fl-speed) 1.4s backwards;
+        }
+
+        &--3 {
+          animation: blooming-leaf-left var(--fl-speed) 1.2s backwards;
+        }
+
+        &--4 {
+          animation: blooming-leaf-left var(--fl-speed) 1s backwards;
+        }
+
+        &--5 {
+          animation: blooming-leaf-right var(--fl-speed) 1.8s backwards;
+        }
+
+        &--6 {
+          animation: blooming-leaf-left var(--fl-speed) 2s backwards;
+        }
+      }
+    }
+  }
+
+  &--2 {
+    left: 50%;
+    transform: rotate(20deg);
+    animation: moving-flower-2 4s linear infinite;
+    .flower__line {
+      height: 60vmin;
+      animation-delay: 0.6s;
+
+      &__leaf {
+        &--1 {
+          animation: blooming-leaf-right var(--fl-speed) 1.9s backwards;
+        }
+
+        &--2 {
+          animation: blooming-leaf-right var(--fl-speed) 1.7s backwards;
+        }
+
+        &--3 {
+          animation: blooming-leaf-left var(--fl-speed) 1.5s backwards;
+        }
+
+        &--4 {
+          animation: blooming-leaf-left var(--fl-speed) 1.3s backwards;
+        }
+      }
+    }
+  }
+
+  &--3 {
+    left: 50%;
+    transform: rotate(-15deg);
+    animation: moving-flower-3 4s linear infinite;
+    .flower__line {
+      animation-delay: 0.9s;
+      &__leaf {
+        &--1 {
+          animation: blooming-leaf-right var(--fl-speed) 2.5s backwards;
+        }
+
+        &--2 {
+          animation: blooming-leaf-right var(--fl-speed) 2.3s backwards;
+        }
+
+        &--3 {
+          animation: blooming-leaf-left var(--fl-speed) 2.1s backwards;
+        }
+
+        &--4 {
+          animation: blooming-leaf-left var(--fl-speed) 1.9s backwards;
+        }
+      }
+    }
+  }
+
+  &__leafs {
+    position: relative;
+    animation: blooming-flower 2s backwards;
+
+    $delay: 0.8;
+    $inc: 0.3;
+
+    @for $i from 1 through 3 {
+      &--#{$i} {
+        $delay: $delay + $inc;
+        animation-delay: #{$delay}s;
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -100%);
+      width: 8vmin;
+      height: 8vmin;
+      background-color: #ff69b4;
+      filter: blur(10vmin);
+    }
+  }
+
+  &__leaf {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 8vmin;
+    height: 11vmin;
+    border-radius: 51% 49% 47% 53% / 44% 45% 55% 69%;
+    background-color: #ff69b4;
+    background-image: linear-gradient(to top, #ff69b4, #ffc0cb);
+    transform-origin: bottom center;
+    opacity: 0.9;
+    box-shadow: inset 0 0 2vmin rgba(255, 105, 180, 0.5);
+
+    &--1 {
+      transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg);
+    }
+
+    &--2 {
+      transform: translate(-50%, -4%) rotateX(40deg);
+    }
+
+    &--3 {
+      transform: translate(-90%, 0%) rotateY(45deg) rotateX(50deg);
+    }
+
+    &--4 {
+      width: 8vmin;
+      height: 8vmin;
+      transform-origin: bottom left;
+      border-radius: 4vmin 10vmin 4vmin 4vmin;
+      transform: translate(-0%, 18%) rotateX(70deg) rotate(-43deg);
+      background-image: linear-gradient(to top, #ff69b4, #ffc0cb);
+      z-index: 1;
+      opacity: 0.8;
+    }
+  }
+
+  &__white-circle {
+    position: absolute;
+    left: -3.5vmin;
+    top: -3vmin;
+    width: 9vmin;
+    height: 4vmin;
+    border-radius: 50%;
+    background-color: #ff1493;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 45%;
+      transform: translate(-50%, -50%);
+      width: 60%;
+      height: 60%;
+      border-radius: inherit;
+      background-image: repeating-linear-gradient(
+          135deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          67.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          135deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          112.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          112.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          22.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          22.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          135deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          157.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          67.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          67.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        linear-gradient(90deg, rgb(199, 21, 133), rgb(199, 21, 133));
+    }
+  }
+
+  &__line {
+    height: 55vmin;
+    width: 1.5vmin;
+    background-image: linear-gradient(
+        to left,
+        rgb(0, 0, 0, 0.2),
+        transparent,
+        rgba(255, 255, 255, 0.2)
+      ),
+      linear-gradient(to top, transparent 10%, #fce700, #fce700);
+    box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+    animation: grow-flower-tree 4s backwards;
+
+    &__leaf {
+      --w: 7vmin;
+      --h: calc(var(--w) + 2vmin);
+      position: absolute;
+      top: 20%;
+      left: 90%;
+      width: var(--w);
+      height: var(--h);
+      border-top-right-radius: var(--h);
+      border-bottom-left-radius: var(--h);
+      background-image: linear-gradient(
+        to top,
+        rgba(20, 117, 122, 0.4),
+        #fce700
+      );
+
+      &--1 {
+        transform: rotate(70deg) rotateY(30deg);
+      }
+
+      &--2 {
+        top: 45%;
+        transform: rotate(70deg) rotateY(30deg);
+      }
+
+      &--3,
+      &--4,
+      &--6 {
+        border-top-right-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-left-radius: var(--h);
+        border-bottom-right-radius: var(--h);
+        left: -460%;
+        top: 12%;
+        transform: rotate(-70deg) rotateY(30deg);
+      }
+
+      &--4 {
+        top: 40%;
+      }
+
+      &--5 {
+        top: 0;
+        transform-origin: left;
+        transform: rotate(70deg) rotateY(30deg) scale(0.6);
+      }
+
+      &--6 {
+        top: -2%;
+        left: -450%;
+        transform-origin: right;
+        transform: rotate(-70deg) rotateY(30deg) scale(0.6);
+      }
+    }
+  }
+
+  &__light {
+    position: absolute;
+    bottom: 0vmin;
+    width: 1vmin;
+    height: 1vmin;
+    background-color: rgb(255, 105, 180);
+    border-radius: 50%;
+    filter: blur(0.2vmin);
+    animation: light-ans 4s linear infinite backwards;
+
+    &:nth-child(odd) {
+      background-color: #ff69b4;
+    }
+
+    &--1 {
+      left: -2vmin;
+      animation-delay: 1s;
+    }
+
+    &--2 {
+      left: 3vmin;
+      animation-delay: 0.5s;
+    }
+
+    &--3 {
+      left: -6vmin;
+      animation-delay: 0.3s;
+    }
+
+    &--4 {
+      left: 6vmin;
+      animation-delay: 0.9s;
+    }
+
+    &--5 {
+      left: -1vmin;
+      animation-delay: 1.5s;
+    }
+
+    &--6 {
+      left: -4vmin;
+      animation-delay: 3s;
+    }
+
+    &--7 {
+      left: 3vmin;
+      animation-delay: 2s;
+    }
+
+    &--8 {
+      left: -6vmin;
+      animation-delay: 3.5s;
+    }
+  }
+
+  &__grass {
+    --c: #159faa;
+    --line-w: 1.5vmin;
+
+    position: absolute;
+    bottom: 12vmin;
+    left: -7vmin;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    z-index: 20;
+    transform-origin: bottom center;
+    transform: rotate(-48deg) rotateY(40deg);
+
+    &--1 {
+      animation: moving-grass 2s linear infinite;
+    }
+
+    &--2 {
+      left: 2vmin;
+      bottom: 10vmin;
+      transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+      opacity: 0.8;
+      z-index: 0;
+      animation: moving-grass--2 1.5s linear infinite;
+    }
+
+    &--top {
+      width: 7vmin;
+      height: 10vmin;
+      border-top-right-radius: 100%;
+      border-right: var(--line-w) solid var(--c);
+      transform-origin: bottom center;
+      transform: rotate(-2deg);
+    }
+
+    &--bottom {
+      margin-top: -2px;
+      width: var(--line-w);
+      height: 25vmin;
+      background-image: linear-gradient(to top, transparent, var(--c));
+    }
+
+    &__leaf {
+      --size: 10vmin;
+      position: absolute;
+      width: calc(var(--size) * 2.1);
+      height: var(--size);
+      border-top-left-radius: var(--size);
+      border-top-right-radius: var(--size);
+      background-image: linear-gradient(
+        to top,
+        transparent,
+        transparent 30%,
+        var(--c)
+      );
+      z-index: 100;
+
+      $speed-leaf: 2s;
+
+      &--1 {
+        top: -6%;
+        left: 30%;
+        --size: 6vmin;
+        transform: rotate(-20deg);
+        animation: growing-grass-ans--1 $speed-leaf 2.6s backwards;
+        @keyframes growing-grass-ans--1 {
+          0% {
+            transform-origin: bottom left;
+            transform: rotate(-20deg) scale(0);
+          }
+        }
+      }
+
+      &--2 {
+        top: -5%;
+        left: -110%;
+        --size: 6vmin;
+        transform: rotate(10deg);
+        animation: growing-grass-ans--2 $speed-leaf 2.4s linear backwards;
+        @keyframes growing-grass-ans--2 {
+          0% {
+            transform-origin: bottom right;
+            transform: rotate(10deg) scale(0);
+          }
+        }
+      }
+
+      &--3 {
+        top: 5%;
+        left: 60%;
+        --size: 8vmin;
+        transform: rotate(-18deg) rotateX(-20deg);
+        animation: growing-grass-ans--3 $speed-leaf 2.2s linear backwards;
+        @keyframes growing-grass-ans--3 {
+          0% {
+            transform-origin: bottom left;
+            transform: rotate(-18deg) rotateX(-20deg) scale(0);
+          }
+        }
+      }
+
+      &--4 {
+        top: 6%;
+        left: -135%;
+        --size: 8vmin;
+        transform: rotate(2deg);
+        animation: growing-grass-ans--4 $speed-leaf 2s linear backwards;
+        @keyframes growing-grass-ans--4 {
+          0% {
+            transform-origin: bottom right;
+            transform: rotate(2deg) scale(0);
+          }
+        }
+      }
+
+      &--5 {
+        top: 20%;
+        left: 60%;
+        --size: 10vmin;
+        transform: rotate(-24deg) rotateX(-20deg);
+        animation: growing-grass-ans--5 $speed-leaf 1.8s linear backwards;
+        @keyframes growing-grass-ans--5 {
+          0% {
+            transform-origin: bottom left;
+            transform: rotate(-24deg) rotateX(-20deg) scale(0);
+          }
+        }
+      }
+
+      &--6 {
+        top: 22%;
+        left: -180%;
+        --size: 10vmin;
+        transform: rotate(10deg);
+        animation: growing-grass-ans--6 $speed-leaf 1.6s linear backwards;
+        @keyframes growing-grass-ans--6 {
+          0% {
+            transform-origin: bottom right;
+            transform: rotate(10deg) scale(0);
+          }
+        }
+      }
+
+      &--7 {
+        top: 39%;
+        left: 70%;
+        --size: 10vmin;
+        transform: rotate(-10deg);
+        animation: growing-grass-ans--7 $speed-leaf 1.4s linear backwards;
+        @keyframes growing-grass-ans--7 {
+          0% {
+            transform-origin: bottom left;
+            transform: rotate(-10deg) scale(0);
+          }
+        }
+      }
+
+      &--8 {
+        top: 40%;
+        left: -215%;
+        --size: 11vmin;
+        transform: rotate(10deg);
+        animation: growing-grass-ans--8 $speed-leaf 1.2s linear backwards;
+        @keyframes growing-grass-ans--8 {
+          0% {
+            transform-origin: bottom right;
+            transform: rotate(10deg) scale(0);
+          }
+        }
+      }
+    }
+
+    &__overlay {
+      position: absolute;
+      top: -10%;
+      right: 0%;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      filter: blur(1.5vmin);
+      z-index: 100;
+    }
+  }
+
+  &__g-long {
+    --w: 2vmin;
+    --h: 6vmin;
+    --c: #fce700;
+    position: absolute;
+    bottom: 10vmin;
+    left: -3vmin;
+    transform-origin: bottom center;
+    transform: rotate(-30deg) rotateY(-20deg);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    animation: flower-g-long-ans 3s linear infinite;
+
+    @keyframes flower-g-long-ans {
+      0%,
+      100% {
+        transform: rotate(-30deg) rotateY(-20deg);
+      }
+
+      50% {
+        transform: rotate(-32deg) rotateY(-20deg);
+      }
+    }
+
+    &__top {
+      top: calc(var(--h) * -1);
+      width: calc(var(--w) + 1vmin);
+      height: var(--h);
+      border-top-right-radius: 100%;
+      border-right: 0.7vmin solid var(--c);
+      transform: translate(-0.7vmin, 1vmin);
+    }
+
+    &__bottom {
+      width: var(--w);
+      height: 50vmin;
+      transform-origin: bottom center;
+      background-image: linear-gradient(to top, transparent 30%, var(--c));
+      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+      clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%);
+    }
+  }
+
+  &__g-right {
+    position: absolute;
+    bottom: 6vmin;
+    left: -2vmin;
+    transform-origin: bottom left;
+    transform: rotate(20deg);
+
+    .leaf {
+      width: 30vmin;
+      height: 50vmin;
+      border-top-left-radius: 100%;
+      border-left: 2vmin solid #079097;
+      background-image: linear-gradient(
+        to bottom,
+        transparent,
+        var(--dark-color) 60%
+      );
+      -webkit-mask-image: linear-gradient(to top, transparent 30%, #079097 60%);
+    }
+
+    &--1 {
+      animation: flower-g-right-ans 2.5s linear infinite;
+    }
+
+    &--2 {
+      left: 5vmin;
+      transform: rotateY(-180deg);
+      animation: flower-g-right-ans--2 3s linear infinite;
+
+      .leaf {
+        height: 75vmin;
+        filter: blur(0.3vmin);
+        opacity: 0.8;
+      }
+    }
+
+    @keyframes flower-g-right-ans {
+      0%,
+      100% {
+        transform: rotate(20deg);
+      }
+
+      50% {
+        transform: rotate(24deg) rotateX(-20deg);
+      }
+    }
+
+    @keyframes flower-g-right-ans--2 {
+      0%,
+      100% {
+        transform: rotateY(-180deg) rotate(0deg) rotateX(-20deg);
+      }
+
+      50% {
+        transform: rotateY(-180deg) rotate(6deg) rotateX(-20deg);
+      }
+    }
+  }
+
+  &__g-front {
+    position: absolute;
+    bottom: 6vmin;
+    left: 2.5vmin;
+    z-index: 100;
+    transform-origin: bottom center;
+    transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+    animation: flower__g-front-ans 2s linear infinite;
+
+    @keyframes flower__g-front-ans {
+      0%,
+      100% {
+        transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+      }
+      50% {
+        transform: rotate(-35deg) rotateY(40deg) scale(1.04);
+      }
+    }
+
+    &__line {
+      width: 0.3vmin;
+      height: 20vmin;
+      background-image: linear-gradient(
+        to top,
+        transparent,
+        #fce700,
+        transparent 100%
+      );
+      position: relative;
+    }
+
+    &__leaf-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: bottom left;
+      transform: rotate(10deg);
+
+      &:nth-child(even) {
+        left: 0vmin;
+        transform: rotateY(-180deg) rotate(5deg);
+        animation: flower__g-front__leaf-left-ans 1s ease-in backwards;
+      }
+
+      &:nth-child(odd) {
+        animation: flower__g-front__leaf-ans 1s ease-in backwards;
+      }
+
+      &--1 {
+        top: -8vmin;
+        transform: scale(0.7);
+        animation: flower__g-front__leaf-ans 1s 5.5s ease-in backwards !important;
+      }
+
+      &--2 {
+        top: -8vmin;
+        transform: rotateY(-180deg) scale(0.7) !important;
+        animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important;
+      }
+
+      &--3 {
+        top: -3vmin;
+        animation: flower__g-front__leaf-ans 1s 4.6s ease-in backwards;
+      }
+
+      &--4 {
+        top: -3vmin;
+        transform: rotateY(-180deg) scale(0.9) !important;
+        animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important;
+      }
+
+      @keyframes flower__g-front__leaf-left-ans-2 {
+        0% {
+          transform: rotateY(-180deg) scale(0);
+        }
+      }
+
+      &--5,
+      &--6 {
+        top: 2vmin;
+      }
+
+      &--7,
+      &--8 {
+        top: 6.5vmin;
+      }
+
+      &--2 {
+        animation-delay: 5.2s !important;
+      }
+
+      &--3 {
+        animation-delay: 4.9s !important;
+      }
+
+      &--5 {
+        animation-delay: 4.3s !important;
+      }
+
+      &--6 {
+        animation-delay: 4.1s !important;
+      }
+
+      &--7 {
+        animation-delay: 3.8s !important;
+      }
+
+      &--8 {
+        animation-delay: 3.5s !important;
+      }
+
+      @keyframes flower__g-front__leaf-ans {
+        0% {
+          transform: rotate(10deg) scale(0);
+        }
+      }
+
+      @keyframes flower__g-front__leaf-left-ans {
+        0% {
+          transform: rotateY(-180deg) rotate(5deg) scale(0);
+        }
+      }
+    }
+
+    &__leaf {
+      width: 10vmin;
+      height: 10vmin;
+      border-radius: 100% 0% 0% 100% / 100% 100% 0% 0%;
+      box-shadow: inset 0 2px 1vmin hsla(184, 97%, 58%, 0.2);
+      background-image: linear-gradient(
+          to bottom left,
+          transparent,
+          var(--dark-color)
+        ),
+        linear-gradient(
+          to bottom right,
+          #fce700 50%,
+          transparent 50%,
+          transparent
+        );
+
+      -webkit-mask-image: linear-gradient(
+        to bottom right,
+        #fce700 50%,
+        transparent 50%,
+        transparent
+      );
+      mask-image: linear-gradient(
+        to bottom right,
+        #fce700 50%,
+        transparent 50%,
+        transparent
+      );
+    }
+  }
+
+  &__g-fr {
+    position: absolute;
+    bottom: -4vmin;
+    left: vmin;
+    transform-origin: bottom left;
+    z-index: 10;
+
+    animation: flower__g-fr-ans 2s linear infinite;
+
+    @keyframes flower__g-fr-ans {
+      0%,
+      100% {
+        transform: rotate(2deg);
+      }
+      50% {
+        transform: rotate(4deg);
+      }
+    }
+
+    .leaf {
+      width: 30vmin;
+      height: 50vmin;
+      border-top-left-radius: 100%;
+      border-left: 2vmin solid #079097;
+      -webkit-mask-image: linear-gradient(to top, transparent 25%, #079097 50%);
+      position: relative;
+      z-index: 1;
+    }
+
+    &__leaf {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 10vmin;
+      height: 10vmin;
+      border-radius: 100% 0% 0% 100% / 100% 100% 0% 0%;
+      box-shadow: inset 0 2px 1vmin hsla(184, 97%, 58%, 0.2);
+      background-image: linear-gradient(
+          to bottom left,
+          transparent,
+          var(--dark-color) 98%
+        ),
+        linear-gradient(
+          to bottom right,
+          #fce700 45%,
+          transparent 50%,
+          transparent
+        );
+
+      -webkit-mask-image: linear-gradient(
+        135deg,
+        #fce700 40%,
+        transparent 50%,
+        transparent
+      );
+
+      &--1 {
+        left: 20vmin;
+        transform: rotate(45deg);
+
+        animation: flower__g-fr-leaft-ans-1 0.5s 5.2s linear backwards;
+
+        @keyframes flower__g-fr-leaft-ans-1 {
+          0% {
+            transform-origin: left;
+            transform: rotate(45deg) scale(0);
+          }
+        }
+      }
+
+      &--2 {
+        left: 12vmin;
+        top: -7vmin;
+        transform: rotate(25deg) rotateY(-180deg);
+        animation: flower__g-fr-leaft-ans-6 0.5s 5s linear backwards;
+      }
+
+      &--3 {
+        left: 15vmin;
+        top: 6vmin;
+        transform: rotate(55deg);
+        animation: flower__g-fr-leaft-ans-5 0.5s 4.8s linear backwards;
+      }
+
+      &--4 {
+        left: 6vmin;
+        top: -2vmin;
+        transform: rotate(25deg) rotateY(-180deg);
+        animation: flower__g-fr-leaft-ans-6 0.5s 4.6s linear backwards;
+      }
+
+      &--5 {
+        left: 10vmin;
+        top: 14vmin;
+        transform: rotate(55deg);
+        animation: flower__g-fr-leaft-ans-5 0.5s 4.4s linear backwards;
+
+        @keyframes flower__g-fr-leaft-ans-5 {
+          0% {
+            transform-origin: left;
+            transform: rotate(55deg) scale(0);
+          }
+        }
+      }
+
+      &--6 {
+        left: 0vmin;
+        top: 6vmin;
+        transform: rotate(25deg) rotateY(-180deg);
+        animation: flower__g-fr-leaft-ans-6 0.5s 4.2s linear backwards;
+
+        @keyframes flower__g-fr-leaft-ans-6 {
+          0% {
+            transform-origin: right;
+            transform: rotate(25deg) rotateY(-180deg) scale(0);
+          }
+        }
+      }
+
+      &--7 {
+        left: 5vmin;
+        top: 22vmin;
+        transform: rotate(45deg);
+        animation: flower__g-fr-leaft-ans-7 0.5s 4s linear backwards;
+
+        @keyframes flower__g-fr-leaft-ans-7 {
+          0% {
+            transform-origin: left;
+            transform: rotate(45deg) scale(0);
+          }
+        }
+      }
+
+      &--8 {
+        left: -4vmin;
+        top: 15vmin;
+        transform: rotate(15deg) rotateY(-180deg);
+        animation: flower__g-fr-leaft-ans-8 0.5s 3.8s linear backwards;
+
+        @keyframes flower__g-fr-leaft-ans-8 {
+          0% {
+            transform-origin: right;
+            transform: rotate(15deg) rotateY(-180deg) scale(0);
+          }
+        }
+      }
+    }
+  }
+}
+
+.long-g {
+  position: absolute;
+  bottom: 25vmin;
+  left: -42vmin;
+  transform-origin: bottom left;
+
+  &--1 {
+    bottom: 0vmin;
+    transform: scale(0.8) rotate(-5deg);
+
+    .leaf {
+      -webkit-mask-image: linear-gradient(
+        to top,
+        transparent 40%,
+        #fce700 80%
+      ) !important;
+
+      &--1 {
+        --w: 5vmin;
+        --h: 60vmin;
+        left: -2vmin;
+        transform: rotate(3deg) rotateY(-180deg);
+      }
+    }
+  }
+
+  &--2,
+  &--3 {
+    bottom: -3vmin;
+    left: -35vmin;
+    transform-origin: center;
+    transform: scale(0.6) rotateX(60deg);
+
+    .leaf {
+      -webkit-mask-image: linear-gradient(
+        to top,
+        transparent 50%,
+        #fce700 80%
+      ) !important;
+
+      &--1 {
+        left: -1vmin;
+        transform: rotateY(-180deg);
+      }
+    }
+  }
+
+  &--3 {
+    left: -17vmin;
+    bottom: 0vmin;
+    .leaf {
+      -webkit-mask-image: linear-gradient(
+        to top,
+        transparent 40%,
+        #fce700 80%
+      ) !important;
+    }
+  }
+
+  &--4 {
+    left: 25vmin;
+    bottom: -3vmin;
+    transform-origin: center;
+    transform: scale(0.6) rotateX(60deg);
+
+    .leaf {
+      -webkit-mask-image: linear-gradient(
+        to top,
+        transparent 50%,
+        #fce700 80%
+      ) !important;
+    }
+  }
+
+  &--5 {
+    left: 42vmin;
+    bottom: 0vmin;
+    transform: scale(0.8) rotate(2deg);
+  }
+
+  &--6 {
+    left: 0vmin;
+    bottom: -20vmin;
+    z-index: 100;
+    filter: blur(0.3vmin);
+    transform: scale(0.8) rotate(2deg);
+  }
+
+  &--7 {
+    left: 35vmin;
+    bottom: 20vmin;
+    z-index: -1;
+    filter: blur(0.3vmin);
+    transform: scale(0.6) rotate(2deg);
+    opacity: 0.7;
+  }
+
+  .leaf {
+    --w: 15vmin;
+    --h: 40vmin;
+    --c: #1aaa15;
+
+    position: absolute;
+    bottom: 0;
+    width: var(--w);
+    height: var(--h);
+    border-top-left-radius: 100%;
+    border-left: 2vmin solid var(--c);
+    -webkit-mask-image: linear-gradient(
+      to top,
+      transparent 20%,
+      var(--dark-color)
+    );
+
+    transform-origin: bottom center;
+
+    &--0 {
+      left: 2vmin;
+      animation: leaf-ans-1 4s linear infinite;
+    }
+
+    &--1 {
+      --w: 5vmin;
+      --h: 60vmin;
+      animation: leaf-ans-1 4s linear infinite;
+    }
+
+    &--2 {
+      --w: 10vmin;
+      --h: 40vmin;
+      left: -0.5vmin;
+      bottom: 5vmin;
+      transform-origin: bottom left;
+      transform: rotateY(-180deg);
+      animation: leaf-ans-2 3s linear infinite;
+    }
+
+    &--3 {
+      --w: 5vmin;
+      --h: 30vmin;
+      left: -1vmin;
+      bottom: 3.2vmin;
+      transform-origin: bottom left;
+      transform: rotate(-10deg) rotateY(-180deg);
+      animation: leaf-ans-3 3s linear infinite;
+    }
+  }
+}
+
+@keyframes leaf-ans-1 {
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(5deg) scale(1.1);
+  }
+}
+
+@keyframes leaf-ans-2 {
+  0%,
+  100% {
+    transform: rotateY(-180deg) rotate(5deg);
+  }
+
+  50% {
+    transform: rotateY(-180deg) rotate(0deg) scale(1.1);
+  }
+}
+
+@keyframes leaf-ans-3 {
+  0%,
+  100% {
+    transform: rotate(-10deg) rotateY(-180deg);
+  }
+
+  50% {
+    transform: rotate(-20deg) rotateY(-180deg);
+  }
+}
+
+.grow-ans {
+  animation: grow-ans 2s var(--d) backwards;
+}
+
+@keyframes grow-ans {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes light-ans {
+  0% {
+    opacity: 0;
+    transform: translateY(0vmin);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translateY(-5vmin) translateX(-2vmin);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-15vmin) translateX(2vmin);
+    filter: blur(0.2vmin);
+  }
+
+  75% {
+    transform: translateY(-20vmin) translateX(-2vmin);
+    filter: blur(0.2vmin);
+  }
+
+  100% {
+    transform: translateY(-30vmin);
+    opacity: 0;
+    filter: blur(1vmin);
+  }
+}
+
+@keyframes moving-flower-1 {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+
+  50% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes moving-flower-2 {
+  0%,
+  100% {
+    transform: rotate(18deg);
+  }
+
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes moving-flower-3 {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+
+  50% {
+    transform: rotate(-20deg) rotateY(-10deg);
+  }
+}
+
+@keyframes blooming-leaf-right {
+  0% {
+    transform-origin: left;
+    transform: rotate(70deg) rotateY(30deg) scale(0);
+  }
+}
+
+@keyframes bloomi-lngeaf-left {
+  0% {
+    transform-origin: right;
+    transform: rotate(-70deg) rotateY(30deg) scale(0);
+  }
+}
+
+@keyframes grow-flower-tree {
+  0% {
+    height: 0;
+    border-radius: 1vmin;
+  }
+}
+
+@keyframes blooming-flower {
+  0% {
+    transform: scale(0);
+  }
+}
+
+@keyframes moving-grass {
+  0%,
+  100% {
+    transform: rotate(-48deg) rotateY(40deg);
+  }
+
+  50% {
+    transform: rotate(-50deg) rotateY(40deg);
+  }
+}
+
+@keyframes moving-grass--2 {
+  0%,
+  100% {
+    transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  }
+
+  50% {
+    transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg);
+  }
+}
+
+.growing-grass {
+  animation: growing-grass-ans 1s 2s backwards;
+}
+
+@keyframes growing-grass-ans {
+  0% {
+    transform: scale(0);
+  }
+}
+
+.container * {
+  animation-play-state: paused !important;
+}
+
+.love-card {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  left: 50%;
+  z-index: 1001;
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  grid-template-areas:
+    "kitty message"
+    "actions actions";
+  align-items: center;
+  gap: 8px 22px;
+  width: min(820px, calc(100% - 36px));
+  padding: 18px 24px;
+  border: 1px solid rgba(255, 182, 212, 0.55);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(72, 29, 61, 0.92), rgba(28, 20, 42, 0.92));
+  box-shadow: 0 14px 50px rgba(255, 89, 163, 0.22), inset 0 0 28px rgba(255, 191, 219, 0.08);
+  color: #fff7fb;
+  text-align: left;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: translateX(-50%);
+}
+
+.love-card__kitty {
+  grid-area: kitty;
+  display: block;
+  width: 100%;
+  max-height: 136px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(255, 105, 180, 0.28));
+  animation: kitty-float 3s ease-in-out infinite;
+}
+
+.love-card__message {
+  grid-area: message;
+  font-family: cursive;
+}
+
+.love-card__eyebrow {
+  margin-bottom: 4px;
+  color: #ffc1dc;
+  font-family: sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.love-card h1 {
+  margin: 0;
+  color: #ffb6d3;
+  font-size: clamp(1.6rem, 4vw, 2.35rem);
+  line-height: 1.15;
+  text-shadow: 0 0 18px rgba(255, 105, 180, 0.48);
+}
+
+.love-card__note {
+  margin-top: 8px;
+  color: #fff0f7;
+  font-size: clamp(0.92rem, 2vw, 1.1rem);
+  line-height: 1.45;
+}
+
+.love-card__actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.music-button,
+.love-button {
+  min-height: 42px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff8fbd, #f0679d);
+  box-shadow: 0 6px 18px rgba(240, 103, 157, 0.3);
+  color: #481d3d;
+  cursor: pointer;
+  font: 700 0.95rem cursive;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.music-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: #ffd1e4;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.music-status:empty {
+  display: none;
+}
+
+.love-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 24px rgba(240, 103, 157, 0.48);
+}
+
+.music-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 24px rgba(240, 103, 157, 0.48);
+}
+
+.music-button:focus-visible {
+  outline: 3px solid #fff7fb;
+  outline-offset: 3px;
+}
+
+.love-button:focus-visible {
+  outline: 3px solid #fff7fb;
+  outline-offset: 3px;
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: 8vh;
+  z-index: 1002;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  pointer-events: none;
+  animation: heart-float 2.6s ease-out forwards;
+}
+
+@keyframes kitty-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+@keyframes heart-float {
+  from { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
+  15% { opacity: 1; }
+  to { opacity: 0; transform: translate3d(var(--heart-drift), -75vh, 0) scale(1.35) rotate(18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .love-card__kitty,
+  .floating-heart {
+    animation: none;
+  }
+}
+
+audio {
+  display: none;
+}
+
+@media screen and (max-width: 600px) {
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .flowers {
+    transform: translateY(4vh) scale(0.58);
+    transform-origin: bottom center;
+  }
+
+  .love-card {
+    top: max(12px, env(safe-area-inset-top));
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 8px 12px;
+    width: calc(100% - 24px);
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .love-card__kitty {
+    max-height: 88px;
+  }
+
+  .love-card__eyebrow {
+    font-size: 0.58rem;
+    letter-spacing: 0.11em;
+  }
+
+  .love-card h1 {
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+  }
+
+  .love-card__note {
+    margin-top: 5px;
+    font-size: 0.86rem;
+  }
+
+  .love-card__actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .music-button,
+  .love-button {
+    min-height: 38px;
+    font-size: 0.9rem;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .flowers {
+    transform: translateY(4vh) scale(0.5);
+  }
+}
+
+@media screen and (max-height: 420px) and (orientation: landscape) {
+  .flowers {
+    transform: scale(0.52);
+  }
+
+  .love-card {
+    top: max(8px, env(safe-area-inset-top));
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 6px 14px;
+    width: min(720px, calc(100% - 24px));
+    padding: 10px 16px;
+  }
+
+  .love-card__kitty {
+    max-height: 80px;
+  }
+
+  .love-card h1 {
+    font-size: 1.45rem;
+  }
+
+  .love-card__note {
+    margin-top: 3px;
+    font-size: 0.82rem;
+  }
+
+  .love-card__actions {
+    flex-direction: row;
+  }
+
+  .music-button,
+  .love-button {
+    min-height: 34px;
+  }
+}
+
+.flowers {
+  transform: scale(0.9);
+  z-index: 2;
+}
+
+.night {
+  background-image: radial-gradient(
+      ellipse at top,
+      transparent 0%,
+      var(--dark-color)
+    ),
+    radial-gradient(
+      ellipse at bottom,
+      var(--dark-color),
+      rgba(145, 233, 255, 0.2)
+    ),
+    repeating-linear-gradient(
+      220deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      189deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      148deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    linear-gradient(90deg, rgb(21, 255, 0), rgb(240, 240, 240));
+}
+
+.kitty-floaters {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kitty-floaters img {
+  position: absolute;
+  top: -14vmin;
+  left: 8%;
+  width: clamp(36px, 8vmin, 82px);
+  opacity: 0.16;
+  filter: drop-shadow(0 0 12px rgba(255, 145, 190, 0.32));
+  animation: kitty-drift 24s linear infinite;
+}
+
+.kitty-floaters img:nth-child(2) {
+  left: 22%;
+  width: clamp(30px, 6vmin, 64px);
+  opacity: 0.12;
+  animation-duration: 29s;
+  animation-delay: -13s;
+}
+
+.kitty-floaters img:nth-child(3) {
+  left: 39%;
+  width: clamp(34px, 7vmin, 72px);
+  opacity: 0.15;
+  animation-duration: 26s;
+  animation-delay: -7s;
+}
+
+.kitty-floaters img:nth-child(4) {
+  left: 56%;
+  width: clamp(28px, 5vmin, 56px);
+  opacity: 0.12;
+  animation-duration: 31s;
+  animation-delay: -21s;
+}
+
+.kitty-floaters img:nth-child(5) {
+  left: 70%;
+  width: clamp(36px, 8vmin, 82px);
+  opacity: 0.16;
+  animation-duration: 27s;
+  animation-delay: -17s;
+}
+
+.kitty-floaters img:nth-child(6) {
+  left: 84%;
+  width: clamp(30px, 6vmin, 64px);
+  opacity: 0.13;
+  animation-duration: 30s;
+  animation-delay: -5s;
+}
+
+.kitty-floaters img:nth-child(7) {
+  left: 87%;
+  width: clamp(26px, 5vmin, 52px);
+  opacity: 0.11;
+  animation-duration: 33s;
+  animation-delay: -25s;
+}
+
+@keyframes kitty-drift {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(-9deg);
+  }
+
+  50% {
+    transform: translate3d(5vw, 56vh, 0) rotate(8deg);
+  }
+
+  100% {
+    transform: translate3d(-3vw, 124vh, 0) rotate(-7deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kitty-floaters img {
+    top: 12%;
+    animation: none;
+  }
+}
+
+.love-message {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: 50%;
+  z-index: 1001;
+  width: calc(100% - 32px);
+  color: pink;
+  font-family: cursive;
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  font-weight: bold;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.love-note {
+  position: fixed;
+  top: max(56px, calc(env(safe-area-inset-top) + 52px));
+  left: 50%;
+  z-index: 1001;
+  width: min(760px, calc(100% - 36px));
+  color: #fff0f5;
+  font-family: cursive;
+  font-size: clamp(1rem, 2.4vw, 1.3rem);
+  line-height: 1.55;
+  text-align: center;
+  text-shadow: 0 0 8px #ff69b4, 0 0 20px rgba(255, 20, 147, 0.85);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.love-note::before {
+  content: "";
+  position: absolute;
+  inset: -16px -24px;
+  z-index: -1;
+  background: radial-gradient(ellipse, rgba(255, 20, 147, 0.24), transparent 72%);
+  filter: blur(12px);
+}
+
+.love-note p {
+  margin: 0;
+}
+
+.love-note p + p {
+  margin-top: 8px;
+  color: #ffb6c1;
+  font-weight: bold;
+}
+
+.love-note .love-signature {
+  margin-top: 5px;
+  color: #ffd6e7;
+  font-size: 0.72em;
+  font-weight: normal;
+}
+
+@media screen and (max-width: 600px) {
+  .flowers {
+    transform: scale(1.15);
+    transform-origin: bottom center;
+  }
+
+  audio {
+    position: fixed;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    left: 50%;
+    z-index: 1002;
+    display: block;
+    width: min(320px, calc(100% - 32px));
+    height: 40px;
+    transform: translateX(-50%);
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .flowers {
+    transform: scale(1.05);
+  }
+}
+
+@media screen and (max-height: 420px) and (orientation: landscape) {
+  .flowers {
+    transform: scale(0.78);
+  }
+
+  .love-message {
+    top: max(8px, env(safe-area-inset-top));
+    font-size: 1.1rem;
+  }
+
+  audio {
+    position: fixed;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 50%;
+    z-index: 1002;
+    display: block;
+    width: min(320px, calc(100% - 32px));
+    height: 36px;
+    transform: translateX(-50%);
+  }
+}
+
+audio {
+  display: none;
+}
